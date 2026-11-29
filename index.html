@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="SCALE3D pairs whole-floor laser scans with architect-built IFC models for indoor scene understanding and reconstruction.">
+  <title>SCALE3D · Whole-Floor Indoor Scenes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css?v=11">
+  <link rel="stylesheet" href="./overview.css?v=20">
+  <link rel="stylesheet" href="./dataset.css?v=27">
+  <link rel="stylesheet" href="./method.css?v=5">
+  <link rel="stylesheet" href="./benchmarks.css?v=6">
+  <script defer src="./page.js"></script>
+  <script type="module" src="./dataset.js?v=13"></script>
+  <script defer src="./assets/vendor/hls.light-1.7.4.min.js"></script>
+  <script defer src="./overview.js?v=21"></script>
+  <script defer src="./results.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Page sections">
+      <a class="brand" href="#overview" aria-label="SCALE3D overview">SCALE<span>3D</span></a>
+      <div class="nav-links">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#method">Scan-to-CAD</a>
+        <a href="#benchmarks">3D Scene Understanding</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section id="overview" aria-labelledby="project-title">
+      <div class="hero">
+        <h1 id="project-title"><strong class="project-name">SCALE<span>3D</span>:</strong> An Indoor <span class="title-term">Real-World</span> Scene Dataset and Benchmark Beyond <span class="title-term">Room-Scale</span></h1>
+        <p class="authors">
+          <span>Yiming Hao,</span>
+          <span>Jiewen Xiao,</span>
+          <span>Jinjian Zhao,</span>
+          <span>Huanmin Huang,</span>
+          <span>Yaozhao Gu,</span>
+          <span>Yuancheng Zhou,</span>
+          <span>Xiaoguang Han,</span>
+          <span>Kun Zhou</span>
+        </p>
+        <div class="resources">
+          <a class="button primary" href="#overview"><span aria-hidden="true" class="icon icon-file"></span>Paper</a>
+          <a class="button" href="#overview"><span aria-hidden="true">&lt;/&gt;</span><span>Code <small>(coming soon)</small></span></a>
+          <a class="button" href="#overview"><span aria-hidden="true" class="icon icon-data"></span><span>Data <small>(coming soon)</small></span></a>
+          <a class="button" href="#citation"><span aria-hidden="true" class="icon-quote">“</span>Citation</a>
+        </div>
+      </div>
+      <div class="overview-plate">
+        <fieldset id="overview-scenes" class="scene-thumbnails overview-strip">
+          <legend class="sr-only">Choose a scene walkthrough</legend>
+          <label><input type="radio" name="overview-scene" value="tour-03" data-minimap="stream-v3/minimap.js" data-stream="stream-v3" data-tour="./assets/walkthrough/03" data-media-version="8" data-room-atlas="stream-v3/tour-floorplan.webm" data-fps="30" aria-controls="floor-tour" checked><img src="./assets/walkthrough/03/thumbnail.webp" loading="lazy" alt=""><span>Scene 01</span></label>
+          <label><input type="radio" name="overview-scene" value="tour-01" data-minimap="stream-v3/minimap.js" data-stream="stream-v3" data-tour="./assets/walkthrough/01" data-media-version="10" data-room-atlas="stream-v3/tour-floorplan.webm" data-fps="30" aria-controls="floor-tour"><img src="./assets/walkthrough/01/thumbnail.webp" loading="lazy" alt=""><span>Scene 02</span></label>
+          <label><input type="radio" name="overview-scene" value="tour-05" data-minimap="stream-v3/minimap.js" data-stream="stream-v3" data-tour="./assets/walkthrough/05" data-media-version="9" data-room-atlas="stream-v3/tour-floorplan.webm" data-fps="30" aria-controls="floor-tour"><img src="./assets/dataset/previews/04-rgb.webp" loading="lazy" alt=""><span>Scene 03</span></label>
+          <label><input type="radio" name="overview-scene" value="tour-06" data-minimap="stream-v3/minimap.js" data-stream="stream-v3" data-tour="./assets/walkthrough/06" data-media-version="6" data-room-atlas="stream-v3/tour-floorplan.webm" data-fps="30" aria-controls="floor-tour"><img src="./assets/dataset/previews/05-rgb.webp" loading="lazy" alt=""><span>Scene 04</span></label>
+        </fieldset>
+        <figure class="overview-figure" aria-label="Floor scans and architectural annotations">
+          <noscript>Enable JavaScript to play the walkthrough.</noscript>
+          <div id="floor-tour">
+            <div class="layer-picker" data-side="left" role="group" aria-labelledby="tour-left-title">
+              <span id="tour-left-title" class="picker-title">Left view</span>
+            </div>
+            <div class="tour-comparison" id="tour-screen" data-preview>
+              <canvas width="768" height="432" aria-label="First-person walkthrough comparing the selected left and right views"></canvas>
+              <video muted playsinline preload="auto" hidden></video>
+              <span class="compare-label compare-left" aria-hidden="true">RGB Point Cloud</span>
+              <span class="compare-label compare-right" aria-hidden="true">IFC Model</span>
+              <span class="compare-divider" aria-hidden="true"><span>‹ ›</span></span>
+              <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Width of the left view">
+              <div class="tour-loading" role="status" hidden>
+                <span class="sr-only">Loading video…</span>
+                <span class="loading-pane" aria-hidden="true"></span>
+                <span class="loading-pane" aria-hidden="true"></span>
+              </div>
+              <p class="tour-status" role="status" hidden></p>
+              <details class="tour-minimap" hidden>
+                <summary aria-label="Walkthrough map">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 5-2 6 2 5-2v12l-5 2-6-2-5 2ZM7 3v12m6-10v12"/></svg>
+                </summary>
+                <svg class="minimap-plan" role="img" aria-label="Floorplan with the camera position, viewing direction, and walkthrough route">
+                  <defs><polyline id="minimap-route"/></defs>
+                  <path class="minimap-floor" fill-rule="evenodd"/>
+                  <path class="minimap-walls" fill-rule="evenodd"/>
+                  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+                    <use href="#minimap-route" stroke="#899b93" stroke-width="1.1" stroke-dasharray="2 2.6"/>
+                    <use href="#minimap-route" class="minimap-trail" stroke="#21776f" stroke-width="1.7"/>
+                  </g>
+                  <g class="minimap-camera">
+                    <path class="minimap-cone" fill="#e7a162" fill-opacity=".65"/>
+                    <path d="M0 0h15" stroke="#a94729" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle r="4.25" fill="#aa492d" stroke="white" stroke-width="1.45"/>
+                  </g>
+                </svg>
+              </details>
+            </div>
+            <div class="layer-picker" data-side="right" role="group" aria-labelledby="tour-right-title">
+              <span id="tour-right-title" class="picker-title">Right view</span>
+            </div>
+            <div class="tour-timeline">
+              <input class="tour-progress" type="range" min="0" max="0" value="0" step="1" aria-label="Playback position" disabled>
+              <span class="tour-clock">0:00 / –:––</span>
+            </div>
+            <div class="compare-tools">
+              <div class="tour-transport" role="group" aria-label="Playback controls">
+                <button class="tour-toggle" type="button">Play</button>
+                <button class="frame-step" type="button" data-step="-1" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h12a2 2 0 0 1 2 2v10"/><rect x="3" y="7" width="15" height="13" rx="2"/><path d="m10 10-3 3.5 3 3.5M7 13.5h7"/></svg>
+                  Previous frame
+                </button>
+                <button class="frame-step" type="button" data-step="1" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h12a2 2 0 0 1 2 2v10"/><rect x="3" y="7" width="15" height="13" rx="2"/><path d="m10 10-3 3.5 3 3.5M7 13.5h7"/></svg>
+                  Next frame
+                </button>
+                <label class="speed-control">
+                  <select class="tour-speed">
+                    <option value="0.25">0.25×</option>
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                    <option value="4">4×</option>
+                  </select>
+                  <span>Playback speed</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <figcaption><strong>SCALE3D</strong> supports whole-floor 3D scene understanding and reconstruction by pairing terrestrial laser scans of 81 floors (over 178,000 m² in total) with architect-built IFC models, point-wise semantic and instance labels, and floorplans with room polygons.</figcaption>
+        </figure>
+      </div>
+      <section class="abstract" aria-labelledby="abstract-title">
+        <dl class="overview-highlights" id="dataset-highlights" aria-label="SCALE3D dataset highlights">
+          <div>
+            <dt>81 <small>floors</small></dt>
+            <dd>Terrestrial laser scanners captured whole floors across 12 real-world buildings.</dd>
+          </div>
+          <div>
+            <dt>178,000+ <small>m²</small></dt>
+            <dd>Total scanned area spans commercial, office, lobby, parking, and rooftop spaces.</dd>
+          </div>
+          <div>
+            <dt>≈2,200 <small>m²</small></dt>
+            <dd>On average, a scanned floor covers 2,200 m² and contains 18 rooms.</dd>
+          </div>
+          <div>
+            <dt>18.6 <small>m²</small></dt>
+            <dd>Median room area, compared with 4.3–9.7 m² in Structured3D, Matterport3D, ScanNet, and ARKitScenes.</dd>
+          </div>
+          <div>
+            <dt>Architect-built IFC models</dt>
+            <dd>Architects manually modeled each floor in Revit using the laser scans.</dd>
+          </div>
+          <div>
+            <dt>Point-wise labels and floorplans</dt>
+            <dd>Scan points carry semantic and instance labels, and room polygons define the floorplans.</dd>
+          </div>
+        </dl>
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Indoor 3D scene understanding and generation have advanced rapidly, yet existing real-world datasets rarely combine whole-floor scans with structured architectural ground truth, limiting evaluation in large indoor environments. We introduce SCALE3D, a large-scale indoor dataset and benchmark pairing terrestrial laser scans with professionally constructed and precisely aligned IFC models. It contains 81 floors covering over 178,000 m² across diverse building types, capturing real scan artifacts and large-scale spatial structures.</p>
+        <p>To evaluate models under these realistic whole-floor conditions, we establish benchmarks for scan-to-CAD generation, semantic segmentation, point-cloud representation learning, and floorplan prediction. Room-scale models generalize poorly to whole floors. Fine-tuning on SCALE3D improves performance.</p>
+      </section>
+    </section>
+
+    <section id="dataset" class="section" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Dataset</h2>
+      <p class="dataset-intro">SCALE3D covers 81 floors and over 178,000 m² of commercial, office, lobby, parking, and rooftop space, pairing terrestrial laser scans with professionally constructed, scan-aligned IFC models, point-wise semantic and instance labels, and floorplans with room polygons.</p>
+      <section id="dataset-explorer" data-view-state="loading" aria-labelledby="dataset-comparison-title">
+        <div class="dataset-heading">
+          <h3 id="dataset-comparison-title">3D Scene Viewer</h3>
+          <p>Choose a scene, then select an annotation to view it in 3D.</p>
+        </div>
+        <fieldset class="scene-thumbnails dataset-scenes">
+          <legend class="sr-only">Choose a dataset scene</legend>
+          <label><input type="radio" name="dataset-scene" data-floor="featured" checked><img src="./assets/walkthrough/03/thumbnail.webp" loading="lazy" alt=""><span>Scene 01</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="qianhai-1f"><img src="./assets/walkthrough/01/thumbnail.webp" loading="lazy" alt=""><span>Scene 02</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="04"><img src="./assets/dataset/previews/04-rgb.webp" loading="lazy" alt=""><span>Scene 03</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="05"><img src="./assets/dataset/previews/05-rgb.webp" loading="lazy" alt=""><span>Scene 04</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="01"><img src="./assets/dataset/previews/01-rgb.webp" loading="lazy" alt=""><span>Scene 05</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="02"><img src="./assets/dataset/previews/02-rgb.webp" loading="lazy" alt=""><span>Scene 06</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="03"><img src="./assets/dataset/previews/03-rgb.webp" loading="lazy" alt=""><span>Scene 07</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="06"><img src="./assets/dataset/previews/06-rgb.webp" loading="lazy" alt=""><span>Scene 08</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="07"><img src="./assets/dataset/previews/07-rgb.webp" loading="lazy" alt=""><span>Scene 09</span></label>
+          <label><input type="radio" name="dataset-scene" data-floor="08"><img src="./assets/dataset/previews/08-rgb.webp" loading="lazy" alt=""><span>Scene 10</span></label>
+        </fieldset>
+        <div class="dataset-annotations">
+          <div class="dataset-cards" role="group" aria-label="Annotation views">
+            <button type="button" data-mode="ifc" aria-pressed="true" aria-controls="dataset-label-view">
+              <img src="./assets/dataset/previews/featured-ifc.webp?v=2" alt="" loading="lazy"><span>IFC Model</span>
+            </button>
+            <button type="button" data-mode="semantic" aria-pressed="false" aria-controls="dataset-label-view">
+              <img src="./assets/dataset/previews/featured-semantic.webp?v=2" alt="" loading="lazy"><span>Semantic Labels</span>
+            </button>
+            <button type="button" data-mode="instance" aria-pressed="false" aria-controls="dataset-label-view">
+              <img src="./assets/dataset/previews/featured-instance.webp?v=2" alt="" loading="lazy"><span>Instance Labels</span>
+            </button>
+            <button type="button" data-mode="rooms" aria-pressed="false" aria-controls="dataset-label-view">
+              <img src="./assets/dataset/previews/featured-rooms.webp?v=2" alt="" loading="lazy"><span>Floorplan</span>
+            </button>
+          </div>
+        </div>
+        <div class="dataset-views">
+          <figure class="dataset-view" data-view="rgb">
+            <figcaption>RGB Point Cloud</figcaption>
+            <div class="dataset-stage">
+              <canvas tabindex="0" aria-label="RGB Point Cloud, interactive 3D view" aria-describedby="dataset-gestures"></canvas>
+            </div>
+          </figure>
+          <figure class="dataset-view" data-view="annotation" id="dataset-label-view">
+            <figcaption><span>IFC Model</span></figcaption>
+            <div class="dataset-stage">
+              <canvas tabindex="0" aria-label="IFC Model, interactive 3D view" aria-describedby="dataset-gestures"></canvas>
+              <div class="dataset-feedback">
+                <p class="dataset-status" role="status"></p>
+                <button type="button" class="dataset-retry" hidden>Retry 3D preview</button>
+                <noscript>Enable JavaScript to explore the 3D views.</noscript>
+              </div>
+            </div>
+          </figure>
+          <aside class="dataset-sidebar" aria-labelledby="dataset-categories-title">
+            <h4 id="dataset-categories-title">Building Elements</h4>
+            <p class="dataset-visible-count" aria-live="polite"></p>
+            <div class="dataset-categories" role="group" aria-labelledby="dataset-categories-title"></div>
+          </aside>
+        </div>
+        <div class="dataset-tools">
+          <label for="dataset-height">Height above floor</label>
+          <input id="dataset-height" type="range" disabled step="0.05" aria-describedby="dataset-height-value">
+          <output id="dataset-height-value" for="dataset-height">—</output>
+          <button type="button" class="dataset-reset" disabled>Reset view</button>
+        </div>
+        <p id="dataset-gestures" class="dataset-notes">Views synced · Left drag to orbit · Right drag to pan · Scroll to zoom at the pointer</p>
+      </section>
+      <section class="dataset-statistics" aria-labelledby="dataset-statistics-title">
+        <h3 id="dataset-statistics-title">Statistics</h3>
+        <div class="dataset-stat-grid">
+          <section class="scene-type-distribution" aria-labelledby="scene-types-title">
+            <h4 id="scene-types-title">Scene Types</h4>
+            <table class="scene-type-counts" aria-labelledby="scene-types-title">
+              <thead><tr><th scope="col">Floor Use</th><th scope="col">Floors</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Office</th><td style="--floors: 40">40</td></tr>
+                <tr><th scope="row">Commercial</th><td style="--floors: 26">26</td></tr>
+                <tr><th scope="row">Lobby</th><td style="--floors: 9">9</td></tr>
+                <tr><th scope="row">Parking</th><td style="--floors: 5">5</td></tr>
+                <tr><th scope="row">Rooftop garden</th><td style="--floors: 1">1</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td>81</td></tr></tfoot>
+            </table>
+          </section>
+          <figure class="room-distribution">
+            <h4>Room Area Distribution</h4>
+            <img src="./assets/dataset/room-area-distributions.webp" width="1350" height="886" loading="lazy"
+                 alt="Room area distributions for five datasets. SCALE3D has the largest median and more rooms above 50 m².">
+            <figcaption>Figure 3. <strong>Room-area distributions across indoor datasets.</strong> SCALE3D exhibits a larger median room area and a heavier tail toward large indoor spaces.</figcaption>
+          </figure>
+          <figure class="ifc-distribution">
+            <h4 id="ifc-distribution-title">IFC Element Distribution</h4>
+            <div class="ifc-distribution-body">
+              <img class="ifc-distribution-ring" src="./assets/dataset/ifc-element-distribution.webp"
+                   width="124" height="134" loading="lazy" alt="18,205 annotated IFC instances">
+              <table aria-labelledby="ifc-distribution-title">
+                <thead><tr><th scope="col">Category</th><th scope="col">Instances</th><th scope="col">Share</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" style="--swatch: #e8c8ae">Wall</th><td>10,828</td><td>59.48%</td></tr>
+                  <tr><th scope="row" style="--swatch: #c9bdd9">Door</th><td>2,174</td><td>11.94%</td></tr>
+                  <tr><th scope="row" style="--swatch: #b4c9de">Curtain wall</th><td>1,932</td><td>10.61%</td></tr>
+                  <tr><th scope="row" style="--swatch: #b7cdaa">Mullion</th><td>1,777</td><td>9.76%</td></tr>
+                  <tr><th scope="row" style="--swatch: #f0d583">Column</th><td>1,070</td><td>5.88%</td></tr>
+                  <tr><th scope="row" style="--swatch: #92bfb7">Stair</th><td>424</td><td>2.33%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figcaption>Supplementary Figure 2. <strong>IFC element distribution across the six annotated architectural categories.</strong></figcaption>
+          </figure>
+        </div>
+      </section>
+    </section>
+
+    <section id="method" class="section" aria-labelledby="method-title">
+      <h2 id="method-title">Whole-Floor Scan-to-CAD Reconstruction</h2>
+      <p class="section-intro">We reconstruct editable IFC models from whole-floor point clouds by recovering the parametric geometry of architectural components and the structural relationships between them.</p>
+      <figure class="method-pipeline">
+        <div class="pipeline-image">
+          <img src="assets/method/scan-to-cad-pipeline.webp" width="2290" height="685" loading="lazy"
+               alt="Architectural semantic parsing, structural primitive modeling, and refinement of wall junctions and component relationships produce an IFC model.">
+        </div>
+        <figcaption>Figure 4. <strong>Scene CAD abstraction pipeline.</strong> Two-stage semantic segmentation extracts architectural labels. Geometric processing initializes wall geometry, refines walls using point support and the connectivity objective (Eq. 2), and fits components before IFC export. The four views share one layout.</figcaption>
+      </figure>
+      <div id="results-cad" class="method-result">
+        <h3 class="method-scores-title">Results</h3>
+        <div class="benchmark-scores">
+          <table><caption>SCALE3D Test Set</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">3D IoU</th><th scope="col">F1 @ 5 cm</th><th scope="col">F1 @ 10 cm</th><th scope="col">F1 @ 20 cm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SpatialLM</th><td>8.8</td><td>6.7</td><td>7.2</td><td>9.5</td></tr>
+              <tr><th scope="row">SceneScript</th><td>7.6</td><td>6.5</td><td>7.4</td><td>9.6</td></tr>
+              <tr><th scope="row">Scan-to-BIM</th><td>36.1</td><td>33.2</td><td>47.9</td><td>51.1</td></tr>
+              <tr><th scope="row">MultiFloor3D</th><td>20.8</td><td>28.5</td><td>37.3</td><td>46.2</td></tr>
+              <tr><th scope="row"><strong>Ours</strong></th><td><strong>65.8</strong></td><td><strong>66.1</strong></td><td><strong>74.7</strong></td><td><strong>81.2</strong></td></tr>
+            </tbody>
+          </table>
+          <table><caption>CV4AEC 2024</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">3D IoU</th><th scope="col">F1 @ 5 cm</th><th scope="col">F1 @ 10 cm</th><th scope="col">F1 @ 20 cm</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SpatialLM</th><td>8.5</td><td>6.9</td><td>7.4</td><td>8.0</td></tr>
+              <tr><th scope="row">SceneScript</th><td>7.7</td><td>5.1</td><td>7.2</td><td>8.9</td></tr>
+              <tr><th scope="row">Scan-to-BIM</th><td>37.0</td><td>38.7</td><td>47.3</td><td>50.1</td></tr>
+              <tr><th scope="row">MultiFloor3D</th><td>32.5</td><td>41.9</td><td>52.6</td><td>61.2</td></tr>
+              <tr><th scope="row"><strong>Ours</strong></th><td><strong>55.4</strong></td><td><strong>52.7</strong></td><td><strong>64.8</strong></td><td><strong>76.5</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="gallery-cad" class="view-tabs scene-switcher" role="group" aria-label="Reconstruction scene" hidden>
+          <button type="button" id="method-tab-scale3d-01" aria-controls="method-scale3d-01">SCALE3D 1</button>
+          <button type="button" id="method-tab-scale3d-02" aria-controls="method-scale3d-02">SCALE3D 2</button>
+          <button type="button" id="method-tab-cv4aec-01" aria-controls="method-cv4aec-01">CV4AEC 1</button>
+          <button type="button" id="method-tab-cv4aec-02" aria-controls="method-cv4aec-02">CV4AEC 2</button>
+        </div>
+        <div class="method-result-views" id="method-scale3d-01">
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/scan.webp" width="1100" height="589" loading="lazy" alt="Input point cloud for SCALE3D 1">
+            <figcaption>Input Point Cloud</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/reference.webp" width="1100" height="589" loading="lazy" alt="Ground-truth IFC for SCALE3D 1">
+            <figcaption>Ground-Truth IFC</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/spatiallm.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by SpatialLM for SCALE3D 1">
+            <figcaption>SpatialLM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/scan-to-bim.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by Scan-to-BIM for SCALE3D 1">
+            <figcaption>Scan-to-BIM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/multifloor3d.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by MultiFloor3D for SCALE3D 1">
+            <figcaption>MultiFloor3D</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/scenescript.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by SceneScript for SCALE3D 1">
+            <figcaption>SceneScript</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-01/ours.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by our pipeline for SCALE3D 1">
+            <figcaption><strong>Ours</strong></figcaption>
+          </figure>
+        </div>
+        <div class="method-result-views" id="method-scale3d-02" hidden>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/scan.webp" width="1100" height="627" loading="lazy" alt="Input point cloud for SCALE3D 2">
+            <figcaption>Input Point Cloud</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/reference.webp" width="1100" height="627" loading="lazy" alt="Ground-truth IFC for SCALE3D 2">
+            <figcaption>Ground-Truth IFC</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/spatiallm.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by SpatialLM for SCALE3D 2">
+            <figcaption>SpatialLM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/scan-to-bim.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by Scan-to-BIM for SCALE3D 2">
+            <figcaption>Scan-to-BIM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/multifloor3d.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by MultiFloor3D for SCALE3D 2">
+            <figcaption>MultiFloor3D</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/scenescript.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by SceneScript for SCALE3D 2">
+            <figcaption>SceneScript</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/scale3d-02/ours.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by our pipeline for SCALE3D 2">
+            <figcaption><strong>Ours</strong></figcaption>
+          </figure>
+        </div>
+        <div class="method-result-views" id="method-cv4aec-01" hidden>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/scan.webp" width="1100" height="589" loading="lazy" alt="Input point cloud for CV4AEC 1">
+            <figcaption>Input Point Cloud</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/reference.webp" width="1100" height="589" loading="lazy" alt="Ground-truth IFC for CV4AEC 1">
+            <figcaption>Ground-Truth IFC</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/spatiallm.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by SpatialLM for CV4AEC 1">
+            <figcaption>SpatialLM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/scan-to-bim.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by Scan-to-BIM for CV4AEC 1">
+            <figcaption>Scan-to-BIM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/multifloor3d.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by MultiFloor3D for CV4AEC 1">
+            <figcaption>MultiFloor3D</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/scenescript.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by SceneScript for CV4AEC 1">
+            <figcaption>SceneScript</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-01/ours.webp" width="1100" height="589" loading="lazy" alt="IFC reconstructed by our pipeline for CV4AEC 1">
+            <figcaption><strong>Ours</strong></figcaption>
+          </figure>
+        </div>
+        <div class="method-result-views" id="method-cv4aec-02" hidden>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/scan.webp" width="1100" height="628" loading="lazy" alt="Input point cloud for CV4AEC 2">
+            <figcaption>Input Point Cloud</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/reference.webp" width="1100" height="627" loading="lazy" alt="Ground-truth IFC for CV4AEC 2">
+            <figcaption>Ground-Truth IFC</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/spatiallm.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by SpatialLM for CV4AEC 2">
+            <figcaption>SpatialLM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/scan-to-bim.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by Scan-to-BIM for CV4AEC 2">
+            <figcaption>Scan-to-BIM</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/multifloor3d.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by MultiFloor3D for CV4AEC 2">
+            <figcaption>MultiFloor3D</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/scenescript.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by SceneScript for CV4AEC 2">
+            <figcaption>SceneScript</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/reconstruction/cv4aec-02/ours.webp" width="1100" height="627" loading="lazy" alt="IFC reconstructed by our pipeline for CV4AEC 2">
+            <figcaption><strong>Ours</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section" aria-labelledby="benchmarks-title">
+      <h2 id="benchmarks-title">3D Scene Understanding</h2>
+      <p class="section-intro">We demonstrate the limitations of room-scale models on these scenes and the consistent benefits of fine-tuning on SCALE3D.</p>
+      <div class="view-tabs benchmark-tabs" role="group" aria-label="Evaluation task" hidden>
+        <button type="button" id="task-semantic" aria-controls="results-semantic">Semantic Segmentation</button>
+        <button type="button" id="task-instance" aria-controls="results-instance">Instance Segmentation</button>
+        <button type="button" id="task-floorplan" aria-controls="results-floorplan">Floorplan Estimation</button>
+      </div>
+
+      <div id="results-semantic" class="task-results">
+        <div class="benchmark-scores">
+          <table><caption>SCALE3D Test Set</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training Data</th><th scope="col">mIoU</th><th scope="col">mAcc</th><th scope="col">allAcc</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">PTv3</th><th scope="row">ScanNet</th><td>5.1</td><td>7.2</td><td>8.7</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>13.6</td><td>15.2</td><td>20.1</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td>76.4</td><td>85.1</td><td>90.5</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Sonata + PTv3 Decoder</th><th scope="row">ScanNet</th><td>37.3</td><td>40.8</td><td>42.5</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>42.0</td><td>45.7</td><td>49.6</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td><strong>79.2</strong></td><td><strong>88.1</strong></td><td><strong>91.9</strong></td></tr>
+            </tbody>
+          </table>
+          <table><caption>CV4AEC 2024</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training Data</th><th scope="col">mIoU</th><th scope="col">mAcc</th><th scope="col">allAcc</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">PTv3</th><th scope="row">ScanNet</th><td>5.4</td><td>9.5</td><td>11.8</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>12.7</td><td>14.1</td><td>17.3</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td>50.9</td><td>55.6</td><td>69.7</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Sonata + PTv3 Decoder</th><th scope="row">ScanNet</th><td>36.5</td><td>41.3</td><td>53.6</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>45.2</td><td>47.4</td><td>51.0</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td><strong>72.1</strong></td><td><strong>76.5</strong></td><td><strong>81.1</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="benchmark-scenes">
+          <div class="scene-switcher" role="group" aria-label="Semantic segmentation scene" hidden></div>
+          <div id="gallery-semantic">
+            <figure class="comparison-scene" data-result-scene="scale3d-01">
+              <figcaption class="sr-only">SCALE3D 1</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/scan.webp" alt="Input scan for SCALE3D 1"><figcaption>Input Scan</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/reference.webp" alt="Ground-truth labels for SCALE3D 1"><figcaption>Ground-Truth Labels</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>PTv3</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/ptv3-scannet.webp" alt="PTv3, ScanNet, for SCALE3D 1"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/ptv3-matterport.webp" alt="PTv3, ScanNet + Matterport3D, for SCALE3D 1"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/ptv3-scale3d.webp" alt="PTv3, ScanNet + SCALE3D, for SCALE3D 1"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Sonata + PTv3 Decoder</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/sonata-scannet.webp" alt="Sonata + PTv3 decoder, ScanNet, for SCALE3D 1"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/sonata-matterport.webp" alt="Sonata + PTv3 decoder, ScanNet + Matterport3D, for SCALE3D 1"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-01/sonata-scale3d.webp" alt="Sonata + PTv3 decoder, ScanNet + SCALE3D, for SCALE3D 1"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+            <figure class="comparison-scene" data-result-scene="scale3d-02" hidden>
+              <figcaption class="sr-only">SCALE3D 2</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/scan.webp" alt="Input scan for SCALE3D 2"><figcaption>Input Scan</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/reference.webp" alt="Ground-truth labels for SCALE3D 2"><figcaption>Ground-Truth Labels</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>PTv3</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/ptv3-scannet.webp" alt="PTv3, ScanNet, for SCALE3D 2"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/ptv3-matterport.webp" alt="PTv3, ScanNet + Matterport3D, for SCALE3D 2"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/ptv3-scale3d.webp" alt="PTv3, ScanNet + SCALE3D, for SCALE3D 2"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Sonata + PTv3 Decoder</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/sonata-scannet.webp" alt="Sonata + PTv3 decoder, ScanNet, for SCALE3D 2"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/sonata-matterport.webp" alt="Sonata + PTv3 decoder, ScanNet + Matterport3D, for SCALE3D 2"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/scale3d-02/sonata-scale3d.webp" alt="Sonata + PTv3 decoder, ScanNet + SCALE3D, for SCALE3D 2"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+            <figure class="comparison-scene" data-result-scene="cv4aec-01" hidden>
+              <figcaption class="sr-only">CV4AEC 1</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/scan.webp" alt="Input scan for CV4AEC 1"><figcaption>Input Scan</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/reference.webp" alt="Ground-truth labels for CV4AEC 1"><figcaption>Ground-Truth Labels</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>PTv3</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/ptv3-scannet.webp" alt="PTv3, ScanNet, for CV4AEC 1"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/ptv3-matterport.webp" alt="PTv3, ScanNet + Matterport3D, for CV4AEC 1"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/ptv3-scale3d.webp" alt="PTv3, ScanNet + SCALE3D, for CV4AEC 1"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Sonata + PTv3 Decoder</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/sonata-scannet.webp" alt="Sonata + PTv3 decoder, ScanNet, for CV4AEC 1"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/sonata-matterport.webp" alt="Sonata + PTv3 decoder, ScanNet + Matterport3D, for CV4AEC 1"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-01/sonata-scale3d.webp" alt="Sonata + PTv3 decoder, ScanNet + SCALE3D, for CV4AEC 1"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+            <figure class="comparison-scene" data-result-scene="cv4aec-02" hidden>
+              <figcaption class="sr-only">CV4AEC 2</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/scan.webp" alt="Input scan for CV4AEC 2"><figcaption>Input Scan</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/reference.webp" alt="Ground-truth labels for CV4AEC 2"><figcaption>Ground-Truth Labels</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>PTv3</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/ptv3-scannet.webp" alt="PTv3, ScanNet, for CV4AEC 2"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/ptv3-matterport.webp" alt="PTv3, ScanNet + Matterport3D, for CV4AEC 2"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/ptv3-scale3d.webp" alt="PTv3, ScanNet + SCALE3D, for CV4AEC 2"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Sonata + PTv3 Decoder</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/sonata-scannet.webp" alt="Sonata + PTv3 decoder, ScanNet, for CV4AEC 2"><figcaption>ScanNet</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/sonata-matterport.webp" alt="Sonata + PTv3 decoder, ScanNet + Matterport3D, for CV4AEC 2"><figcaption>ScanNet + Matterport3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/semantic/cv4aec-02/sonata-scale3d.webp" alt="Sonata + PTv3 decoder, ScanNet + SCALE3D, for CV4AEC 2"><figcaption><strong>ScanNet + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-instance" class="task-results">
+        <div class="benchmark-scores">
+          <table><caption>SCALE3D Test Set</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training Data</th><th scope="col">mAP</th><th scope="col">AP<sub>50</sub></th><th scope="col">AP<sub>25</sub></th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">PTv3</th><th scope="row">ScanNet</th><td>3.2</td><td>5.3</td><td>7.5</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>12.1</td><td>15.7</td><td>24.6</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td>41.2</td><td>49.8</td><td>58.4</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Sonata + Decoder</th><th scope="row">ScanNet</th><td>22.4</td><td>29.6</td><td>33.8</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>35.8</td><td>42.7</td><td>55.0</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td><strong>65.0</strong></td><td><strong>76.7</strong></td><td><strong>85.8</strong></td></tr>
+            </tbody>
+          </table>
+          <table><caption>CV4AEC 2024</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training Data</th><th scope="col">mAP</th><th scope="col">AP<sub>50</sub></th><th scope="col">AP<sub>25</sub></th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">PTv3</th><th scope="row">ScanNet</th><td>4.3</td><td>6.1</td><td>8.9</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>10.5</td><td>12.4</td><td>21.2</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td>25.4</td><td>31.2</td><td>39.1</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Sonata + Decoder</th><th scope="row">ScanNet</th><td>24.1</td><td>32.5</td><td>40.3</td></tr>
+              <tr><th scope="row">ScanNet + Matterport3D</th><td>34.2</td><td>39.4</td><td>46.0</td></tr>
+              <tr><th scope="row">ScanNet + SCALE3D</th><td><strong>57.4</strong></td><td><strong>63.9</strong></td><td><strong>71.8</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="results-floorplan" class="task-results">
+        <div class="benchmark-scores">
+          <table><caption>SCALE3D Test Set</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training Data</th><th scope="col">Room F1&nbsp;↑</th><th scope="col">Corner F1&nbsp;↑</th><th scope="col">Angle F1&nbsp;↑</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">RoomFormer</th><th scope="row">Structured3D</th><td>45.2</td><td>51.7</td><td>59.6</td></tr>
+              <tr><th scope="row">Structured3D + SCALE3D</th><td><strong>85.3</strong></td><td><strong>72.6</strong></td><td><strong>75.1</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Raster2Seq</th><th scope="row">Structured3D</th><td>30.4</td><td>22.8</td><td>28.5</td></tr>
+              <tr><th scope="row">Structured3D + SCALE3D</th><td><strong>88.1</strong></td><td><strong>79.4</strong></td><td><strong>72.5</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="benchmark-scenes">
+          <div class="scene-switcher" role="group" aria-label="Floorplan estimation scene" hidden></div>
+          <div id="gallery-floorplan">
+            <figure class="comparison-scene" data-result-scene="scale3d-01">
+              <figcaption class="sr-only">SCALE3D 1</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/density.webp" alt="Density map for SCALE3D 1"><figcaption>Density Map</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/reference.webp" alt="Ground-truth floorplan for SCALE3D 1"><figcaption>Ground-Truth Floorplan</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>RoomFormer</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/roomformer-structured3d.webp" alt="RoomFormer, Structured3D, for SCALE3D 1"><figcaption>Structured3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/roomformer-scale3d.webp" alt="RoomFormer, Structured3D + SCALE3D, for SCALE3D 1"><figcaption><strong>Structured3D + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Raster2Seq</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/raster2seq-structured3d.webp" alt="Raster2Seq, Structured3D, for SCALE3D 1"><figcaption>Structured3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-01/raster2seq-scale3d.webp" alt="Raster2Seq, Structured3D + SCALE3D, for SCALE3D 1"><figcaption><strong>Structured3D + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+            <figure class="comparison-scene" data-result-scene="scale3d-02" hidden>
+              <figcaption class="sr-only">SCALE3D 2</figcaption>
+              <div class="comparison-row"><h3>Input/GT</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/density.webp" alt="Density map for SCALE3D 2"><figcaption>Density Map</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/reference.webp" alt="Ground-truth floorplan for SCALE3D 2"><figcaption>Ground-Truth Floorplan</figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>RoomFormer</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/roomformer-structured3d.webp" alt="RoomFormer, Structured3D, for SCALE3D 2"><figcaption>Structured3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/roomformer-scale3d.webp" alt="RoomFormer, Structured3D + SCALE3D, for SCALE3D 2"><figcaption><strong>Structured3D + SCALE3D</strong></figcaption></figure>
+              </div></div>
+              <div class="comparison-row"><h3>Raster2Seq</h3><div class="comparison-views">
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/raster2seq-structured3d.webp" alt="Raster2Seq, Structured3D, for SCALE3D 2"><figcaption>Structured3D</figcaption></figure>
+                <figure><img loading="lazy" src="./assets/benchmarks/floorplan/scale3d-02/raster2seq-scale3d.webp" alt="Raster2Seq, Structured3D + SCALE3D, for SCALE3D 2"><figcaption><strong>Structured3D + SCALE3D</strong></figcaption></figure>
+              </div></div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="section" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+    </section>
+  </main>
+  <footer class="wrap footer"><span class="brand">SCALE<span>3D</span></span><a href="#overview">Back to top</a></footer>
+</body>
+</html>
