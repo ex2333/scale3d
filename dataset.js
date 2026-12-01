@@ -103,10 +103,10 @@ async function showScene(choice) {
   selected = choice;
   const key = choice.dataset.floor;
   setViewState("loading");
-  for (const card of cards) card.querySelector("img").src = `./assets/dataset/previews/${key}-${card.dataset.mode}.webp?v=2`;
+  for (const card of cards) card.querySelector("img").src = `./assets/dataset/previews/${key}-${card.dataset.mode}.webp?v=${key === "04" && card.dataset.mode === "rooms" ? 3 : 2}`;
   updateAnnotation();
   try {
-    const response = await fetch(`./assets/dataset/${key}.bin?v=4`, {signal: loading.signal});
+    const response = await fetch(`./assets/dataset/${key}.bin?v=${key === "04" ? 5 : 4}`, {signal: loading.signal});
     if (!response.ok) throw Error("Unable to load floor");
     const buffer = await response.arrayBuffer();
     if (loading.signal.aborted) return;

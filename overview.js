@@ -481,7 +481,7 @@ function updateOverviewScene() {
   poster = new Image();
   poster.onload = () => drawComparison();
   const version = selected.dataset.mediaVersion || "3";
-  tour.style.setProperty("--layer-previews", `url("${tourFolder}/layers.webp?v=2")`);
+  tour.style.setProperty("--layer-previews", `url("${tourFolder}/layers.webp?v=${version}")`);
   poster.src = (hasStream ? streamFolder : tourFolder) + "/poster.jpg?v=" + version;
   originalSource = tourFolder + "/" + (selected.dataset.roomAtlas || "tour.webm") + "?v=" + version;
   if (hasStream) loadStream(streamFolder);
