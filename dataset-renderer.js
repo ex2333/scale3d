@@ -3,7 +3,7 @@
 export const categories = [
   ["Floor", "#d5cfc0", [0]], ["Ceiling", "#d4e5ef", [1]], ["Walls", "#74a5cd", [2]],
   ["Columns", "#dfad50", [3]], ["Doors", "#d67b71", [4]],
-  ["Curtain wall / windows", "#52a69e", [5, 6, 7]],
+  ["Curtain walls", "#52a69e", [5, 6, 7]],
   ["Stairs", "#b38bc7", [8]], ["Other", "#adb2b4", [9]]
 ];
 const palette = [];
