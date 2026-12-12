@@ -1,0 +1,65 @@
+.method-pipeline,
+.method-result {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.pipeline-image {
+  display: block;
+  padding: clamp(.35rem, 1vw, .75rem);
+  background: white;
+}
+
+.pipeline-image img,
+.method-result img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.method-pipeline > figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.method-result-views,
+.comparison-scene {
+  display: grid;
+  gap: .9rem clamp(.5rem, 1.3vw, 1rem);
+  padding: .75rem;
+  background: white;
+}
+
+.method-result-views {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.method-result-views > figure:first-child {
+  grid-row: span 2;
+}
+
+.method-result-views figcaption,
+.comparison-views figcaption {
+  margin-top: .4rem;
+  text-align: center;
+  font-size: .88rem;
+  font-weight: 500;
+}
+
+.method-scores-title { margin-bottom: .75rem; }
+#gallery-cad { margin-top: 1.8rem; }
+.method-result-views > .figure-note { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 48rem) {
+  .method-result-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .method-result-views > figure:first-child {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    width: min(100%, 22rem);
+    justify-self: center;
+  }
+}
+@media (max-width: 32rem) {
+  .method-result-views, .comparison-scene { padding: .45rem; }
+}
