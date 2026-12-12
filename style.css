@@ -206,7 +206,8 @@ th { font-weight: 550; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   border-radius: .5rem;
-  background: #f1eee8;
+  border: 1px solid #e4e4e4;
+  background: #fafafa;
 }
 .footer { display: flex; align-items: center; justify-content: space-between; padding-block: 2.5rem 2rem; color: var(--muted); font-size: .9rem; }
 .footer a:hover { text-decoration: underline; }
